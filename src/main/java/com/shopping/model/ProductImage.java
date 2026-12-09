@@ -6,7 +6,6 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "product_images")
 public class ProductImage {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -16,8 +15,11 @@ public class ProductImage {
     @JsonIgnore
     private Product product;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 1000)
     private String url;
+
+    @Column(length = 500)
+    private String publicId;
 
     @Column(nullable = false)
     private int sortOrder = 0;
@@ -31,6 +33,8 @@ public class ProductImage {
     public void setProduct(Product product) { this.product = product; }
     public String getUrl() { return url; }
     public void setUrl(String url) { this.url = url; }
+    public String getPublicId() { return publicId; }
+    public void setPublicId(String publicId) { this.publicId = publicId; }
     public int getSortOrder() { return sortOrder; }
     public void setSortOrder(int sortOrder) { this.sortOrder = sortOrder; }
     public boolean isPrimaryImage() { return primaryImage; }
